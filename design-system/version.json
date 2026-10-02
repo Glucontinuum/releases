@@ -5,7 +5,9 @@
   "artifact": "glucontinuum-design-system-0.1.0.tar.gz",
   "updatedBy": "bootstrap-snapshot",
   "checksums": {
-    "src/design-system/tokens.css": "sha256:87e434df8fb3bd62916a46b6b58caacbd54fccd4af3cb94f61253e86fca237ad"
+    "src/design-system/tokens.css": "sha256:87e434df8fb3bd62916a46b6b58caacbd54fccd4af3cb94f61253e86fca237ad",
+    "design-system/brand-manifest.json": "sha256:9785f69ceb993103bd5bbfb36e55a2de1faa961fdc933c4e1227062ce4e585b3",
+    "public/favicon.svg": "sha256:542235f6615fc3a2bed9d4ee332f28906ed0b25032e58660132b0ca882f90dbd"
   },
   "notes": "Generated from the immutable Design System commit above. The upstream repository has not published a SemVer release artifact for this commit yet."
 }

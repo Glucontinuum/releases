@@ -19,6 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
 
       - name: Download pinned release
         env:
@@ -46,6 +50,7 @@ jobs:
           cp vendor/glucontinuum-design-system/brand/manifest.json design-system/brand-manifest.json
           node --input-type=module <<'NODE'
           import { readFileSync, writeFileSync } from 'node:fs';
+          import { createHash } from 'node:crypto';
 
           const tokensPath = 'src/design-system/tokens.css';
           let css = readFileSync(tokensPath, 'utf8');
@@ -61,22 +66,38 @@ jobs:
           const manifest = JSON.parse(
             readFileSync('vendor/glucontinuum-design-system/release-manifest.json', 'utf8')
           );
+          if (process.env.VERSION !== `v${manifest.version}` ||
+              !/^[a-f0-9]{40}$/.test(manifest.sourceCommit)) {
+            throw new Error('Release manifest must match the requested version and pin a full source commit.');
+          }
+          const checksumPaths = ['src/design-system/tokens.css', 'design-system/brand-manifest.json', 'public/favicon.svg'];
           const version = {
             name: manifest.name,
             version: manifest.version,
             sourceCommit: manifest.sourceCommit,
             artifact: `glucontinuum-design-system-${manifest.version}.tar.gz`,
             updatedBy: 'design-system-update-workflow',
+            checksums: Object.fromEntries(checksumPaths.map((path) => [
+              path, 'sha256:' + createHash('sha256').update(readFileSync(path, 'utf8').replace(/\r\n/g, '\n')).digest('hex')
+            ])),
             notes: 'Pinned snapshot generated from the published Design System release.'
           };
-          writeFileSync('design-system/version.json', JSON.stringify(version, null, 2) + '\\n');
+          writeFileSync('design-system/version.json', JSON.stringify(version, null, 2) + '\n');
           NODE
+
+      - run: npm ci
+      - run: npm run check
 
       - name: Create update pull request
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: chore/design-system-update
+          add-paths: |
+            src/design-system/tokens.css
+            design-system/version.json
+            design-system/brand-manifest.json
+            public/favicon.svg
           commit-message: "chore: update Glucontinuum Design System"
           title: "chore: update Glucontinuum Design System"
           body: "Updates the pinned Design System snapshot and generated Web tokens. CI validates the result."
