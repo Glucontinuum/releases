@@ -13,7 +13,7 @@ interface ReleaseCardProps {
 
 const ReleaseCard: React.FC<ReleaseCardProps> = ({ release }) => {
   const { t, i18n } = useTranslation()
-  const isPrerelease = release.tag_name.includes('-') || /\d+\.\d+\.\d+\.\d+/.test(release.tag_name)
+  const isPrerelease = release.prerelease
 
   const locale = i18n.resolvedLanguage ?? i18n.language
   const isPortuguese = locale === 'pt-BR'
