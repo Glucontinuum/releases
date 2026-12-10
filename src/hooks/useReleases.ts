@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
-import type { GitHubRelease } from '../services/github';
-import { fetchReleases } from '../services/github';
+import { fetchReleases, selectDownloadAsset, type GitHubRelease } from '../services/github';
 
 export function useReleases(owner: string, repo: string) {
   const [releases, setReleases] = useState<GitHubRelease[]>([]);
@@ -27,7 +26,7 @@ export function useReleases(owner: string, repo: string) {
     }
   }, [owner, repo]);
 
-  const latestRelease = releases.length > 0 ? releases[0] : null;
+  const latestRelease = releases.find(release => selectDownloadAsset(release) !== null) ?? null;
 
   return { releases, latestRelease, loading, error };
 }

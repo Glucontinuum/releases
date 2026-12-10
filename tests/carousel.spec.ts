@@ -16,7 +16,8 @@ async function openCarousel(page: Page) {
   await page.route('https://raw.githubusercontent.com/Glucontinuum/releases/screenshots/**', (route) =>
     route.request().url().endsWith('latest.json') ? route.fulfill({ json: manifest })
       : route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="3088"><rect width="1440" height="3088" fill="#eef4ff"/></svg>' }))
-  await page.clock.install()
+  await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') })
+  await page.clock.pauseAt(new Date('2026-01-01T01:00:00Z'))
   await page.goto('./')
   const carousel = page.getByRole('region', { name: 'Telas do aplicativo' })
   await expect(carousel).toBeVisible()
