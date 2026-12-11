@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 type WatchFace = { id: string; name: string; revision: string; model: string; assets: { preview: { path: string } } }
@@ -26,6 +26,13 @@ export default function WatchFaces() {
   const [faces, setFaces] = useState<WatchFace[] | null>(null)
   const [failed, setFailed] = useState(false)
   const base = import.meta.env.BASE_URL
+  const sectionRef = useRef<HTMLElement>(null)
+
+  useLayoutEffect(() => {
+    if (window.location.hash === '#watch-faces') {
+      sectionRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' })
+    }
+  }, [])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -41,7 +48,7 @@ export default function WatchFaces() {
   }, [base])
 
   return (
-    <section id="watch-faces" className="section" aria-labelledby="watch-faces-title">
+    <section ref={sectionRef} id="watch-faces" className="section" aria-labelledby="watch-faces-title">
       <div className="container">
         <h2 id="watch-faces-title" className="section-title">{t('watchFaces.title')}</h2>
         {faces && (

@@ -8,6 +8,7 @@ test('serves the same versioned previews to the site and the Bip 6 catalog', asy
 
   const section = page.getByRole('region', { name: 'Watch Faces para Zepp' })
   await expect(section.getByRole('heading', { name: 'Glucon Simple' })).toBeVisible()
+  await expect(section.getByRole('heading', { name: 'Watch Faces para Zepp', exact: true })).toBeInViewport()
   await expect(section.getByRole('heading', { name: 'Glucontinuum B' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Versões', exact: true })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
