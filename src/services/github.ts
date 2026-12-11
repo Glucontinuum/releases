@@ -12,16 +12,15 @@ export interface GitHubRelease {
   name: string;
   body: string;
   published_at: string;
+  prerelease: boolean;
   html_url: string;
   assets: GitHubAsset[];
 }
 
 export function selectDownloadAsset(release: GitHubRelease): GitHubAsset | null {
-  const apks = release.assets.filter(asset => asset.name.toLowerCase().endsWith('.apk'))
-  return apks.find(asset => asset.name.toLowerCase().includes('production'))
-    ?? apks.find(asset => !asset.name.toLowerCase().includes('nightly'))
-    ?? apks[0]
-    ?? null
+  if (release.prerelease !== false || !/^glucon-v\d+\.\d+\.\d+$/.test(release.tag_name)) return null
+
+  return release.assets.find(asset => asset.name === `${release.tag_name}-production.apk`) ?? null
 }
 
 const GITHUB_API_BASE = 'https://api.github.com';
