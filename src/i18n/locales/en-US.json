@@ -73,6 +73,13 @@
     "size": "{{size}} MB",
     "viewOnGithub": "View on GitHub"
   },
+  "watchFaces": {
+    "title": "Watch Faces for Zepp",
+    "installation": "Zepp installation is currently unavailable.",
+    "preview": "Preview of the {{name}} watch face",
+    "loading": "Loading watch faces…",
+    "error": "The watch face catalog is unavailable."
+  },
   "footer": {
     "copyright": "© {{year}} Glucontinuum Project",
     "tagline": "Intelligent metabolic health monitoring."
