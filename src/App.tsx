@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import Header from './components/Header'
 import ReleaseCard from './components/ReleaseCard'
+import WatchFaces from './components/WatchFaces'
 import { useReleases } from './hooks/useReleases'
 import { selectDownloadAsset } from './services/github'
 import { Activity, Bell, Calculator } from 'lucide-react'
@@ -89,6 +90,8 @@ function App() {
           </div>
         </div>
       </div>
+
+      <WatchFaces />
 
       <section className="section" id="releases">
         <div className="container">

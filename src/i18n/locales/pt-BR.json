@@ -73,6 +73,13 @@
     "size": "{{size}} MB",
     "viewOnGithub": "Ver no GitHub"
   },
+  "watchFaces": {
+    "title": "Watch Faces para Zepp",
+    "installation": "A instalação pelo Zepp ainda não está disponível.",
+    "preview": "Prévia do mostrador {{name}}",
+    "loading": "Carregando mostradores…",
+    "error": "O catálogo de mostradores está indisponível."
+  },
   "footer": {
     "copyright": "© {{year}} Projeto Glucontinuum",
     "tagline": "Monitoramento inteligente de saúde metabólica."
