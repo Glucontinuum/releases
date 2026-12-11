@@ -1,0 +1,15 @@
+# This repository-owned workflow preserves the regular review path for Dependabot updates.
+name: Dependabot Manual Review
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  review-instructions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: Show the review process
+        run: echo 'Review Dependabot updates through the regular pull request checks and review.'
