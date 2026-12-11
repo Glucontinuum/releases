@@ -1,0 +1,34 @@
+{
+  "contractVersion": 1,
+  "catalogRevision": "2026-12-11.1",
+  "faces": [
+    {
+      "id": "glucon-simple",
+      "name": "Glucon Simple",
+      "appId": 30002,
+      "model": "Amazfit Bip 6",
+      "revision": "0.2.32",
+      "assets": {
+        "preview": {
+          "path": "watch-faces/glucon-simple/0.2.32/preview.png",
+          "sizeBytes": 128246
+        },
+        "qr": null
+      }
+    },
+    {
+      "id": "glucontinuum-b",
+      "name": "Glucontinuum B",
+      "appId": 30003,
+      "model": "Amazfit Bip 6",
+      "revision": "0.1.6",
+      "assets": {
+        "preview": {
+          "path": "watch-faces/glucontinuum-b/0.1.6/preview.png",
+          "sizeBytes": 27259
+        },
+        "qr": null
+      }
+    }
+  ]
+}

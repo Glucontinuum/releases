@@ -11,6 +11,18 @@ const manifest = {
   captureScope: 'catalogue', images: screens[0].images, screens,
 }
 
+async function openWithPreview(page: Page) {
+  // A navegação pode terminar antes de o React carregar a fixture do carrossel.
+  const [response] = await Promise.all([
+    page.waitForResponse(response => response.url().endsWith('/screenshots/latest.json')),
+    page.goto('./'),
+  ])
+  expect(response.ok()).toBe(true)
+  const firstImage = page.locator('figure img')
+  await firstImage.waitFor({ state: 'attached' })
+  await firstImage.evaluate((image: HTMLImageElement) => image.decode())
+}
+
 async function openCarousel(page: Page) {
   await page.route('https://api.github.com/**', (route) => route.fulfill({ json: [] }))
   await page.route('https://raw.githubusercontent.com/Glucontinuum/releases/screenshots/**', (route) =>
@@ -18,7 +30,7 @@ async function openCarousel(page: Page) {
       : route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="3088"><rect width="1440" height="3088" fill="#eef4ff"/></svg>' }))
   await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') })
   await page.clock.pauseAt(new Date('2026-01-01T01:00:00Z'))
-  await page.goto('./')
+  await openWithPreview(page)
   const carousel = page.getByRole('region', { name: 'Telas do aplicativo' })
   await expect(carousel).toBeVisible()
   await carousel.scrollIntoViewIfNeeded()
@@ -28,11 +40,14 @@ async function openCarousel(page: Page) {
 }
 
 test('advances every five seconds and loops through the full catalogue', async ({ page }) => {
-  await openCarousel(page)
+  const carousel = await openCarousel(page)
   const image = page.locator('figure img')
+  await expect(carousel.locator('figcaption')).toHaveAttribute('aria-live', 'off')
+  await page.clock.fastForward(4999)
   await expect(image).toHaveAttribute('src', /home-light.png$/)
+  // Each loaded preview schedules one timeout. Advance only to the next one.
   for (let index = 1; index <= routes.length; index += 1) {
-    await page.clock.runFor(5100)
+    await page.clock.fastForward(index === 1 ? 1 : 5000)
     await expect(image).toHaveAttribute('src', new RegExp(`${routes[index % routes.length]}-light.png$`))
     await expect(image).toHaveJSProperty('complete', true)
   }
@@ -51,18 +66,18 @@ test('arrows, indicators, pause and theme preserve manual control', async ({ pag
   await expect(image).toHaveAttribute('src', /settings-dark.png$/)
   await carousel.getByRole('button', { name: 'Pausar apresentação', exact: true }).click()
   await page.getByRole('heading', { name: 'Glucontinuum', exact: true }).click()
-  await page.clock.runFor(10000)
+  await page.clock.fastForward(10000)
   await expect(image).toHaveAttribute('src', /settings-dark.png$/)
   await carousel.getByRole('button', { name: 'Reproduzir apresentação', exact: true }).click()
   await page.getByRole('heading', { name: 'Glucontinuum', exact: true }).click()
-  await page.clock.runFor(5100)
+  await page.clock.fastForward(5000)
   await expect(image).toHaveAttribute('src', /notifications-dark.png$/)
 })
 
 test('reduced motion disables autoplay but keeps keyboard navigation', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const carousel = await openCarousel(page)
-  await page.clock.runFor(15000)
+  await page.clock.fastForward(15000)
   await expect(page.locator('figure img')).toHaveAttribute('src', /home-light.png$/)
   const next = carousel.getByRole('button', { name: 'Próxima tela', exact: true })
   await next.focus()
@@ -77,21 +92,21 @@ test('hover, focus and off-screen state suspend rotation', async ({ page }) => {
   const carousel = await openCarousel(page)
   const image = page.locator('figure img')
   await image.hover()
-  await page.clock.runFor(10000)
+  await page.clock.fastForward(10000)
   await expect(image).toHaveAttribute('src', /home-light.png$/)
   await carousel.getByRole('button', { name: 'Próxima tela', exact: true }).focus()
   await page.mouse.move(1, 1)
-  await page.clock.runFor(10000)
+  await page.clock.fastForward(10000)
   await expect(image).toHaveAttribute('src', /home-light.png$/)
   await page.getByRole('heading', { name: 'Glucontinuum', exact: true }).click()
   await page.locator('footer').scrollIntoViewIfNeeded()
   await expect(carousel).not.toBeInViewport({ ratio: 0.25 })
-  await page.clock.runFor(10000)
+  await page.clock.fastForward(10000)
   await expect(image).toHaveAttribute('src', /home-light.png$/)
   await carousel.scrollIntoViewIfNeeded()
   await page.mouse.move(1, 1)
   await expect(carousel).toBeInViewport({ ratio: 0.25 })
-  await page.clock.runFor(5100)
+  await page.clock.fastForward(5000)
   await expect(image).toHaveAttribute('src', /alerts-light.png$/)
 })
 
@@ -101,7 +116,7 @@ test('legacy Home publications stay static without carousel controls', async ({ 
   await page.route('**/screenshots/latest.json', (route) => route.fulfill({ json: legacy }))
   await page.route('**/screenshots/captures/**', (route) => route.fulfill({ contentType: 'image/svg+xml',
     body: '<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="3088"/>' }))
-  await page.goto('./')
+  await openWithPreview(page)
   await expect(page.locator('figure img')).toHaveAttribute('src', /home-light.png$/)
   await expect(page.getByRole('button', { name: 'Próxima tela', exact: true })).toHaveCount(0)
   await page.getByRole('button', { name: 'Ativar tema escuro', exact: true }).click()
