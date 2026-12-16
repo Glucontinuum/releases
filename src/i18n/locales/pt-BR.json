@@ -11,78 +11,45 @@
     "switchToLight": "Ativar tema claro"
   },
   "hero": {
-    "badge": "Última: {{version}}",
-    "title": "Glucontinuum",
-    "subtitle": "Acompanhe seus níveis de glicose, receba alertas inteligentes, calcule insulina e carboidratos. Tudo em um só lugar.",
-    "download": "Baixar APK {{version}}",
+    "title": "Sua glicose,",
+    "emphasis": "ao longo do dia.",
+    "subtitle": "Acompanhe tendências, configure alertas e registre insulina e carboidratos no Android.",
+    "download": "Baixar APK para Android",
     "downloadFallback": "Ver versões",
-    "sourceCode": "Código Fonte",
-    "previewLabel": "Android nativo · Dados fictícios",
-    "previewAlt": "{{screen}} do Glucontinuum nativo no modo {{theme}}",
-    "previewOpen": "Ver {{screen}} em tamanho completo",
-    "carouselRole": "carrossel",
-    "carouselLabel": "Telas do aplicativo",
-    "carouselControls": "Controles da apresentação",
-    "previousScreen": "Tela anterior",
-    "nextScreen": "Próxima tela",
-    "pauseCarousel": "Pausar apresentação",
-    "playCarousel": "Reproduzir apresentação",
-    "reducedMotion": "Reprodução automática desativada pela preferência de movimento reduzido",
-    "screenPosition": "{{current}} de {{total}}",
-    "chooseScreen": "Escolher uma tela",
-    "showScreen": "Mostrar {{screen}}",
-    "screens": {
-      "home": { "name": "Início", "description": "Acompanhe a glicose atual e suas tendências." },
-      "alerts": { "name": "Alertas", "description": "Consulte as regras de alerta e permissões de entrega." },
-      "reports": { "name": "Relatórios", "description": "Explore as métricas do seu histórico local." },
-      "more": { "name": "Mais opções", "description": "Encontre configurações e ferramentas do aplicativo." },
-      "doses": { "name": "Doses", "description": "Registre insulina e carboidratos em um só lugar." },
-      "inventory": { "name": "Estoque", "description": "Organize sensores, insulinas e seus lotes." },
-      "settings": { "name": "Configurações", "description": "Ajuste as preferências do aplicativo." },
-      "notifications": { "name": "Notificações", "description": "Configure a leitura e o gráfico na notificação persistente." },
-      "appearance": { "name": "Aparência", "description": "Escolha o tema e a paleta de cores." },
-      "chart-settings": { "name": "Gráficos", "description": "Personalize a apresentação do gráfico de glicose." },
-      "about": { "name": "Sobre", "description": "Veja informações do aplicativo e de suas atualizações." },
-      "juggluco-test": { "name": "Diagnóstico do Juggluco", "description": "Acesse ferramentas para investigar a conexão com o Juggluco." }
-    },
-    "lightTheme": "claro",
-    "darkTheme": "escuro"
-  },
-  "features": {
-    "monitoring": {
-      "title": "Monitoramento",
-      "desc": "Acompanhamento contínuo da glicose com análise de tendências e gráficos em tempo real."
-    },
-    "alerts": {
-      "title": "Alertas",
-      "desc": "Notificações inteligentes de hipo e hiperglicemia com limites personalizáveis."
-    },
-    "calculations": {
-      "title": "Cálculos",
-      "desc": "Cálculo de insulina e carboidratos com registro de refeições e histórico."
-    }
+    "loading": "Buscando o APK…",
+    "stable": "Estável · {{version}} · {{size}} MB",
+    "watch": "Glucon Watch para Zepp",
+    "previewLabel": "Demonstração com dados fictícios.",
+    "openPrediction": "Toque em “Estimativa +30 min”",
+    "backHome": "Toque na seta para voltar ao início",
+    "homeAlt": "Início do Glucontinuum. Glicose atual de 120 mg/dL e estimativa de 114 mg/dL em 30 minutos.",
+    "predictionAlt": "Predição de glicemia. O gráfico mostra a estimativa para a próxima hora e a faixa de incerteza."
   },
   "releases": {
-    "title": "Versões",
+    "title": "Versões para Android",
+    "stable": "Estável",
+    "more": "Ver mais versões",
+    "less": "Ver menos versões",
+    "archive": "Todas no GitHub",
     "loading": "Buscando as últimas versões...",
-    "empty": "Nenhuma versão pública encontrada. Volte em breve!",
-    "error": "Erro ao carregar. O repositório pode estar privado ou o limite da API foi atingido.",
+    "empty": "Nenhuma versão publicada até agora.",
+    "error": "Não foi possível carregar as versões. Consulte os downloads no GitHub.",
     "prerelease": "Pré-lançamento",
     "noApk": "Nenhum APK está anexado a esta versão.",
-    "downloads": "Downloads",
     "size": "{{size}} MB",
     "viewOnGithub": "Ver no GitHub"
   },
   "watchFaces": {
-    "title": "Watch Faces para Zepp",
-    "installation": "A instalação pelo Zepp ainda não está disponível.",
-    "preview": "Prévia do mostrador {{name}}",
+    "title": "Mostradores para o Bip 6",
+    "description": "Veja a glicose e a tendência no pulso. O miniapp para Zepp OS recebe as leituras do celular no Amazfit Bip 6.",
+    "installation": "O miniapp e os mostradores ainda não estão disponíveis para instalação por aqui.",
+    "preview": "Prévia do mostrador {{name}} para {{model}}",
     "loading": "Carregando mostradores…",
     "error": "O catálogo de mostradores está indisponível."
   },
   "footer": {
     "copyright": "© {{year}} Projeto Glucontinuum",
-    "tagline": "Monitoramento inteligente de saúde metabólica."
+    "top": "Voltar ao início"
   },
-  "lang": "English"
+  "lang": "EN"
 }

@@ -11,12 +11,12 @@ test('serves the same versioned previews to the site and the Bip 6 catalog', asy
   expect(result.ok()).toBe(true)
   const catalog = await result.json()
 
-  const section = page.getByRole('region', { name: 'Watch Faces para Zepp' })
+  const section = page.getByRole('region', { name: 'Glucon Watch' })
   await section.getByRole('status').filter({ hasText: 'Carregando mostradores…' }).waitFor({ state: 'hidden' })
-  await expect(section.getByRole('heading', { name: 'Glucon Simple' })).toBeVisible()
-  await expect(section.getByRole('heading', { name: 'Watch Faces para Zepp', exact: true })).toBeInViewport()
-  await expect(section.getByRole('heading', { name: 'Glucontinuum B' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Versões', exact: true })).toBeVisible()
+  await expect(section.getByText('Glucon Simple')).toBeVisible()
+  await expect(section.getByRole('heading', { name: 'Glucon Watch', exact: true })).toBeInViewport()
+  await expect(section.getByText('Glucontinuum B')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Versões para Android', exact: true })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 
   for (const face of catalog.faces) {

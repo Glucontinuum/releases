@@ -26,7 +26,7 @@ html {
 body {
   min-width: 20rem;
   min-height: 100vh;
-  background-color: var(--surface-canvas);
+  background-color: var(--surface-default);
   color: var(--text-primary);
   font-family: inherit;
   font-size: var(--typography-size-body);
@@ -44,6 +44,7 @@ button {
   font: inherit;
 }
 
+summary:focus-visible,
 button:focus-visible,
 a:focus-visible {
   outline: 3px solid var(--focus-indicator);
@@ -59,4 +60,12 @@ a:focus-visible {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+a, button {
+  text-underline-offset: .2em;
+}
+
+.history-actions button:hover, .page-footer a:hover, main a:hover, header a[href^="#"]:hover {
+  text-decoration: underline;
 }

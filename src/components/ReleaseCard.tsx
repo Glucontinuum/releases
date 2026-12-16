@@ -1,88 +1,44 @@
-import React from 'react'
 import { useTranslation } from 'react-i18next'
 import ReactMarkdown from 'react-markdown'
-import { format } from 'date-fns'
-import { enUS, ptBR } from 'date-fns/locale'
-import type { GitHubRelease } from '../services/github'
+import { ChevronDown, Download, ExternalLink } from 'lucide-react'
+import { formatApkSize, selectDownloadAsset, type GitHubRelease } from '../services/github'
 import styles from './ReleaseCard.module.css'
-import { Download, ExternalLink, Calendar, Tag } from 'lucide-react'
 
-interface ReleaseCardProps {
-  release: GitHubRelease
-}
-
-const ReleaseCard: React.FC<ReleaseCardProps> = ({ release }) => {
+export default function ReleaseCard({ release }: { release: GitHubRelease }) {
   const { t, i18n } = useTranslation()
-  const isPrerelease = release.prerelease
-
   const locale = i18n.resolvedLanguage ?? i18n.language
-  const isPortuguese = locale === 'pt-BR'
-  const dateFormat = isPortuguese ? "d 'de' MMMM 'de' yyyy" : 'MMMM d, yyyy'
-  const dateLocale = isPortuguese ? ptBR : enUS
-  const publishedDate = format(new Date(release.published_at), dateFormat, { locale: dateLocale })
-  const apkAssets = release.assets.filter((asset) => asset.name.toLowerCase().endsWith('.apk'))
+  const date = new Date(release.published_at).toLocaleDateString(locale, { dateStyle: 'long' })
+  const apkAssets = release.assets.filter(asset => asset.name.toLowerCase().endsWith('.apk'))
+  const stable = selectDownloadAsset(release)
 
   return (
-    <article className={`${styles.card} ${isPrerelease ? styles.prerelease : ''}`}>
-      <div className={styles.header}>
-        <div className={styles.meta}>
-          <span className={styles.tag}>
-            <Tag size={14} />
-            {release.tag_name}
+    <article className={styles.release}>
+      <details>
+        <summary>
+          <span>
+            <strong>{release.tag_name.replace(/^glucon-v/, '')}</strong>
+            {stable && <span className={styles.stable}> · {t('releases.stable')}</span>}
+            {release.prerelease && <span className={styles.pre}>{t('releases.prerelease')}</span>}
+            <time dateTime={release.published_at}>{date}</time>
           </span>
-          <span className={styles.date}>
-            <Calendar size={14} />
-            {publishedDate}
-          </span>
-          {isPrerelease && <span className={styles.preBadge}>{t('releases.prerelease')}</span>}
-        </div>
-      </div>
-
-      {release.name && release.name !== release.tag_name && (
-        <h3 className={styles.name}>{release.name}</h3>
-      )}
-
-      {release.body && (
+          <ChevronDown size={20} aria-hidden="true" />
+        </summary>
         <div className={styles.body}>
-          <ReactMarkdown>{release.body}</ReactMarkdown>
-        </div>
-      )}
-
-      {apkAssets.length > 0 ? (
-        <div className={styles.assetsSection}>
-          {apkAssets.map((asset) => (
-            <a
-              key={asset.id}
-              href={asset.browser_download_url}
-              className={styles.assetLink}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Download size={16} />
-              <span className={styles.assetName}>{asset.name}</span>
-              <span className={styles.assetSize}>
-                {t('releases.size', { size: (asset.size / 1024 / 1024).toFixed(1) })}
-              </span>
+          {release.name && release.name !== release.tag_name && <h3>{release.name}</h3>}
+          {release.body && <ReactMarkdown>{release.body}</ReactMarkdown>}
+          {apkAssets.length === 0 && <p>{t('releases.noApk')}</p>}
+          {apkAssets.map(asset => (
+            <a key={asset.id} href={asset.browser_download_url} className={styles.asset}>
+              <Download size={18} aria-hidden="true" />
+              <span>{asset.name}</span>
+              <small>{t('releases.size', { size: formatApkSize(asset.size, locale) })}</small>
             </a>
           ))}
+          <a className={styles.github} href={release.html_url}>
+            {t('releases.viewOnGithub')} <ExternalLink size={16} aria-hidden="true" />
+          </a>
         </div>
-      ) : (
-        <p className={styles.noApk}>{t('releases.noApk')}</p>
-      )}
-
-      <div className={styles.footer}>
-        <a
-          href={release.html_url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={styles.githubLink}
-        >
-          {t('releases.viewOnGithub')}
-          <ExternalLink size={12} />
-        </a>
-      </div>
+      </details>
     </article>
   )
 }
-
-export default ReleaseCard

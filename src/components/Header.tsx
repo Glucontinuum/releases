@@ -1,41 +1,32 @@
 import { useTranslation } from 'react-i18next'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import styles from './Header.module.css'
-import { ExternalLink, Download, Moon, Sun } from 'lucide-react'
-import { selectDownloadAsset, type GitHubRelease } from '../services/github'
-import { loadNativePreview, type NativePreview } from '../services/native-preview'
-import NativePreviewCarousel from './NativePreviewCarousel'
+import { ChevronDown, Download, Moon, Sun } from 'lucide-react'
+import { formatApkSize, selectDownloadAsset, type GitHubRelease } from '../services/github'
+import GlucoseDemo from './GlucoseDemo'
 
 interface HeaderProps {
-  owner: string
-  repo: string
+  loading: boolean
   latestRelease: GitHubRelease | null
   theme: 'light' | 'dark'
   onToggleTheme: () => void
 }
 
-const Header: React.FC<HeaderProps> = ({ owner, repo, latestRelease, theme, onToggleTheme }) => {
+const Header: React.FC<HeaderProps> = ({ loading, latestRelease, theme, onToggleTheme }) => {
   const { t, i18n } = useTranslation()
-  const [preview, setPreview] = useState<NativePreview | null>(null)
-
-  useEffect(() => {
-    const controller = new AbortController()
-    loadNativePreview(controller.signal).then((value) => {
-      if (!controller.signal.aborted) setPreview(value)
-    })
-    return () => controller.abort()
-  }, [])
+  const [showDemo, setShowDemo] = useState(true)
 
   const toggleLang = () => {
-    i18n.changeLanguage(i18n.language === 'pt-BR' ? 'en-US' : 'pt-BR')
+    i18n.changeLanguage(i18n.resolvedLanguage === 'pt-BR' ? 'en-US' : 'pt-BR')
   }
 
   const downloadAsset = latestRelease ? selectDownloadAsset(latestRelease) : null
 
-  const version = latestRelease?.tag_name ?? 'v1.0.0'
+  const version = latestRelease?.tag_name.replace(/^glucon-v/, '')
+  const locale = i18n.resolvedLanguage ?? i18n.language
 
   return (
-    <header id="top" className={styles.hero}>
+    <header id="top" className="container">
       <nav className={styles.nav} aria-label={t('navigation.label')}>
         <a href="#top" className={styles.brand} aria-label={t('navigation.home')}>
           <img
@@ -65,41 +56,35 @@ const Header: React.FC<HeaderProps> = ({ owner, repo, latestRelease, theme, onTo
         </div>
       </nav>
 
-      <div className={`${styles.heroContent} ${preview ? styles.withPreview : ''}`}>
+      <div className={`${styles.heroContent} ${showDemo ? styles.withPreview : ''}`}>
         <div className={styles.heroCopy}>
-          <span className={styles.badge}>
-            <span className={styles.badgeDot} aria-hidden="true" />
-            {t('hero.badge', { version })}
-          </span>
-
-          <h1 className={styles.title}>{t('hero.title')}</h1>
+          <h1 className={styles.title}>{t('hero.title')} <span>{t('hero.emphasis')}</span></h1>
           <p className={styles.subtitle}>{t('hero.subtitle')}</p>
-
           <div className={styles.actions}>
-            {downloadAsset ? (
-              <a href={downloadAsset.browser_download_url} className={styles.btnPrimary}>
-                <Download size={20} />
-                {t('hero.download', { version })}
-              </a>
+            {loading || downloadAsset ? (
+              <>
+                <a href={downloadAsset?.browser_download_url ?? '?download=latest'} className={styles.primary} aria-describedby="apk-info">
+                  <Download size={20} aria-hidden="true" />
+                  {t('hero.download')}
+                </a>
+                <div className={styles.meta}>
+                  <span id="apk-info" role="status">
+                    {downloadAsset
+                      ? t('hero.stable', { version, size: formatApkSize(downloadAsset.size, locale) })
+                      : t('hero.loading')}
+                  </span>
+                  <a href="#releases">{t('hero.downloadFallback')}</a>
+                </div>
+              </>
             ) : (
-              <a href="#releases" className={styles.btnPrimary}>
-                {t('hero.downloadFallback')}
-              </a>
+              <a href="#releases" className={styles.primary}>{t('hero.downloadFallback')}</a>
             )}
-            <a
-              href={`https://github.com/${owner}/${repo}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.btnSecondary}
-            >
-              <ExternalLink size={18} />
-              {t('hero.sourceCode')}
+            <a href="#watch-faces" className={styles.watch}>
+              {t('hero.watch')} <ChevronDown size={18} aria-hidden="true" />
             </a>
           </div>
         </div>
-        {preview && (
-          <NativePreviewCarousel preview={preview} theme={theme} onUnavailable={() => setPreview(null)} />
-        )}
+        {showDemo && <GlucoseDemo theme={theme} onUnavailable={() => setShowDemo(false)} />}
       </div>
     </header>
   )
