@@ -11,13 +11,16 @@
     "switchToLight": "Switch to light theme"
   },
   "hero": {
-    "badge": "Latest: {{version}}",
-    "title": "Glucontinuum",
-    "subtitle": "Track your glucose levels, get smart alerts, calculate insulin and carbs. All in one place.",
-    "download": "Download APK {{version}}",
-    "downloadFallback": "View Releases",
-    "sourceCode": "Source Code",
-    "previewLabel": "Native Android · Demo data",
+    "title": "Your glucose,",
+    "emphasis": "through the day.",
+    "subtitle": "Track trends, set alerts and log insulin and carbs on Android.",
+    "download": "Download Android APK",
+    "downloadFallback": "View versions",
+    "loading": "Finding the APK…",
+    "stable": "Stable · {{version}} · {{size}} MB",
+    "watch": "Glucon Watch for Zepp",
+    "loadingPreview": "Loading preview…",
+    "previewLabel": "Preview with demo data",
     "previewAlt": "Glucontinuum Native {{screen}} in {{theme}} mode",
     "previewOpen": "View {{screen}} at full size",
     "carouselRole": "carousel",
@@ -30,13 +33,13 @@
     "reducedMotion": "Autoplay disabled by your reduced-motion preference",
     "screenPosition": "{{current}} of {{total}}",
     "chooseScreen": "Choose a screen",
-    "showScreen": "Show {{screen}}",
+    "moreScreens": "All screens",
     "screens": {
-      "home": { "name": "Home", "description": "Follow your current glucose and its trends." },
-      "alerts": { "name": "Alerts", "description": "Review alert rules and delivery permissions." },
+      "home": { "name": "Home", "description": "Check your glucose and how it changed over the last 5 minutes." },
+      "alerts": { "name": "Alerts", "description": "Set thresholds for high and low glucose alerts." },
       "reports": { "name": "Reports", "description": "Explore metrics from your local history." },
       "more": { "name": "More options", "description": "Find app settings and tools." },
-      "doses": { "name": "Doses", "description": "Record insulin and carbohydrates in one place." },
+      "doses": { "name": "Doses", "description": "Calculate and log insulin and carbs at meals." },
       "inventory": { "name": "Inventory", "description": "Organize sensors, insulin and their batches." },
       "settings": { "name": "Settings", "description": "Adjust your app preferences." },
       "notifications": { "name": "Notifications", "description": "Configure readings and charts in the persistent notification." },
@@ -48,41 +51,31 @@
     "lightTheme": "light",
     "darkTheme": "dark"
   },
-  "features": {
-    "monitoring": {
-      "title": "Monitoring",
-      "desc": "Continuous glucose tracking with trend analysis and real-time charts."
-    },
-    "alerts": {
-      "title": "Alerts",
-      "desc": "Smart notifications for hypo and hyperglycemia with customizable thresholds."
-    },
-    "calculations": {
-      "title": "Calculations",
-      "desc": "Insulin and carb calculation with meal logging and history."
-    }
-  },
   "releases": {
-    "title": "Releases",
-    "loading": "Fetching the latest builds...",
-    "empty": "No public releases found yet. Check back soon!",
-    "error": "Failed to load. The repository might be private or the API rate limit was reached.",
+    "title": "Android releases",
+    "stable": "Stable",
+    "more": "Show more releases",
+    "less": "Show fewer releases",
+    "archive": "All on GitHub",
+    "loading": "Checking for releases…",
+    "empty": "No releases have been published yet.",
+    "error": "Could not load releases. Check GitHub for downloads.",
     "prerelease": "Pre-release",
     "noApk": "No APK is attached to this release.",
-    "downloads": "Downloads",
     "size": "{{size}} MB",
     "viewOnGithub": "View on GitHub"
   },
   "watchFaces": {
-    "title": "Watch Faces for Zepp",
-    "installation": "Zepp installation is currently unavailable.",
-    "preview": "Preview of the {{name}} watch face",
+    "title": "Watch faces for Bip 6",
+    "description": "Check glucose and trends on your wrist. The Zepp OS mini app receives readings from your phone on the Amazfit Bip 6.",
+    "installation": "The mini app and watch faces are not yet available to install from this site.",
+    "preview": "Preview of the {{name}} watch face for {{model}}",
     "loading": "Loading watch faces…",
     "error": "The watch face catalog is unavailable."
   },
   "footer": {
     "copyright": "© {{year}} Glucontinuum Project",
-    "tagline": "Intelligent metabolic health monitoring."
+    "top": "Back to top"
   },
-  "lang": "Português"
+  "lang": "PT"
 }

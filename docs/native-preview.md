@@ -3,7 +3,7 @@
 The hero cycles through the latest approved Native Android screens beside its
 copy and download controls, below them on narrow screens. It advances every five
 seconds after the current image loads, wraps to the first screen, and provides
-previous/next arrows, direct screen indicators, a counter and pause/play. Captions
+previous/next arrows, Home, Alerts and Doses shortcuts, a full screen selector, a counter and pause/play. Captions
 name and describe each screen in Portuguese/English. The selected screen follows
 the existing light/dark theme control without resetting its position. Both READMEs
 retain the stable Home image URLs.
@@ -12,7 +12,7 @@ Autoplay pauses while the pointer or keyboard focus is inside the carousel,
 while the tab is hidden or less than 25% of the carousel is visible, and after an
 explicit pause. Reduced-motion preference disables autoplay and the fade animation;
 manual controls remain available. Arrow keys navigate while focus is inside the
-carousel. Automatic changes are not announced by the live region. Single-screen
+carousel, with native keyboard handling in the screen selector. Automatic changes are not announced by the live region. Single-screen
 manifests show a static preview without carousel controls.
 
 Images are ordinary Git files in this repository's dedicated `screenshots` branch;

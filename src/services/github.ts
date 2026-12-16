@@ -38,3 +38,7 @@ export async function fetchReleases(owner: string, repo: string): Promise<GitHub
   const releases: GitHubRelease[] = await response.json();
   return releases.sort((a, b) => new Date(b.published_at).getTime() - new Date(a.published_at).getTime());
 }
+
+export function formatApkSize(bytes: number, locale: string) {
+  return (bytes / 1024 ** 2).toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+}

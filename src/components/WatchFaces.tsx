@@ -49,29 +49,29 @@ export default function WatchFaces() {
 
   return (
     <section ref={sectionRef} id="watch-faces" className="section" aria-labelledby="watch-faces-title">
-      <div className="container">
-        <h2 id="watch-faces-title" className="section-title">{t('watchFaces.title')}</h2>
-        {faces && (
-          <>
-            <p className="watch-faces-note">{t('watchFaces.installation')}</p>
-            <ul className="watch-faces-grid">
-              {faces.map(face => (
-                <li className="watch-face-card" key={face.id}>
-                  <img
-                    src={base + face.assets.preview.path}
-                    alt={t('watchFaces.preview', { name: face.name })}
-                    width="390"
-                    height="450"
-                    loading="lazy"
-                  />
-                  <h3>{face.name}</h3>
-                  <p>{face.model}</p>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-        {!faces && <p className="status" role="status">{t(failed ? 'watchFaces.error' : 'watchFaces.loading')}</p>}
+      <div className="watch-intro">
+        <h2 id="watch-faces-title">Glucon Watch</h2>
+        <p>{t('watchFaces.description')}</p>
+      </div>
+      <div className="watch-catalog">
+        <h3>{t('watchFaces.title')}</h3>
+        {faces ? (
+          <ul className="watch-faces-grid">
+            {faces.map(face => (
+              <li key={face.id}>
+                <img
+                  src={base + face.assets.preview.path}
+                  alt={t('watchFaces.preview', { name: face.name, model: face.model })}
+                  width="390"
+                  height="450"
+                  loading="lazy"
+                />
+                {face.name}
+              </li>
+            ))}
+          </ul>
+        ) : <p role="status">{t(failed ? 'watchFaces.error' : 'watchFaces.loading')}</p>}
+        <p className="watch-faces-note">{t('watchFaces.installation')}</p>
       </div>
     </section>
   )

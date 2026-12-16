@@ -46,12 +46,20 @@ test('the main download selects a normal native APK and keeps the Nightly in his
   const history = page.locator('#releases')
   await history.getByText('Buscando as últimas versões...', { exact: true }).waitFor({ state: 'hidden' })
 
-  await expect(page.getByRole('link', { name: `Baixar APK ${stable.tag_name}` })).toHaveAttribute('href', stableDownloadUrl)
+  await expect(page.getByRole('link', { name: 'Baixar APK para Android' })).toHaveAttribute('href', stableDownloadUrl)
   const nightlies = history.getByRole('article').filter({ hasText: nightly.tag_name })
   await expect(nightlies.getByText('Pré-lançamento', { exact: true })).toBeVisible()
+  await nightlies.locator('summary').click()
   await expect(nightlies.getByRole('link', { name: /\.apk/ })).toBeVisible()
-  await expect(history.getByRole('article').filter({ hasText: stable.tag_name })
-    .getByText('Pré-lançamento', { exact: true })).toHaveCount(0)
+  await expect(history.getByRole('article')).toHaveCount(3)
+  await history.getByRole('button', { name: 'Ver mais versões' }).click()
+  const production = history.getByRole('article').filter({ hasText: '0.1.234' })
+  await expect(production.getByText('Estável')).toBeVisible()
+  await expect(production.getByText('Pré-lançamento')).toHaveCount(0)
+  await production.locator('summary').click()
+  await expect(production.getByRole('link', { name: /production.apk/ })).toHaveAttribute('href', stableDownloadUrl)
+  await history.getByRole('button', { name: 'Ver menos versões' }).click()
+  await expect(history.getByRole('article')).toHaveCount(3)
 })
 
 test('the direct latest download uses the same normal native APK', async ({ page }) => {
@@ -71,4 +79,27 @@ test('the direct download points to history when no normal native APK is availab
     page.goto('./?download=latest', { waitUntil: 'domcontentloaded' }),
   ])
   await expect(page.getByRole('link', { name: 'Ver versões' })).toHaveAttribute('href', '#releases')
+})
+
+test('small screens show the production size, watch shortcut and localized download', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await mockReleases(page, [{ ...stable, assets: [{ ...stable.assets[0], size: 14371694 }] }])
+  await page.goto('./')
+  await expect(page.getByText('Estável · 0.1.234 · 13,7 MB')).toBeInViewport()
+  await expect(page.getByRole('link', { name: 'Baixar APK para Android' })).toBeInViewport({ ratio: 1 })
+  await page.getByRole('button', { name: 'Mudar idioma para inglês' }).click()
+  await expect(page.getByText('Stable · 0.1.234 · 13.7 MB')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Download Android APK' })).toHaveAttribute('href', stableDownloadUrl)
+  await page.getByRole('link', { name: 'Glucon Watch for Zepp' }).click()
+  await expect(page.getByRole('heading', { name: 'Glucon Watch' })).toBeInViewport()
+})
+
+test('release lookup failure keeps the archive available without inventing a version', async ({ page }) => {
+  await page.route(releasesApiUrl, route => route.fulfill({ status: 503 }))
+  await page.route('https://raw.githubusercontent.com/**', route => route.abort())
+  await page.goto('./')
+  await expect(page.getByRole('alert')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Ver versões' })).toHaveAttribute('href', '#releases')
+  await expect(page.getByRole('link', { name: 'Todas no GitHub' })).toHaveAttribute('href', releasesUrl)
+  await expect(page.locator('#apk-info')).toHaveCount(0)
 })

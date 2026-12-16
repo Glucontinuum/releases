@@ -14,9 +14,11 @@ Ecossistema multiplataforma para acompanhar dados de glicose, tendências e trat
 </p>
 
 Capturas validadas com dados fictícios. A prévia do site alterna entre as telas do
-catálogo publicado, com setas, indicadores e pausa, acompanhando o tema claro/escuro.
+catálogo publicado, com setas, atalhos, seletor de telas e pausa, acompanhando o tema claro/escuro.
 
-O link de download abre o APK da versão publicada mais recente, incluindo pré-releases; quando há mais de um APK, prioriza o pacote de produção. Se a versão não tiver APK, ele abre a página da versão no GitHub. A lista de downloads mostra somente os APKs.
+O botão e o link direto de download usam o APK de produção da versão estável mais recente do Glucon com o padrão `glucon-vX.Y.Z`. Sem uma versão elegível, o site direciona para o histórico. A lista mostra as três publicações mais recentes, com notas e APKs expansíveis. Pré-lançamentos podem aparecer no histórico.
+
+A seção [Glucon Watch](https://glucontinuum.github.io/releases/#watch-faces) apresenta o miniapp para Zepp OS e os mostradores Glucon Simple e Glucontinuum B para o Amazfit Bip 6. As imagens são prévias. O site ainda não oferece instalação para o relógio.
 
 ## Produtos
 
