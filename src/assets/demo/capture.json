@@ -1,0 +1,40 @@
+{
+  "device": {
+    "api": 35,
+    "density": 320,
+    "diagonalInches": 6.8,
+    "height": 1768,
+    "id": "glucon_pages_demo",
+    "name": "Glucon Pages AOSP 824 × 1768",
+    "platform": "AOSP",
+    "schemaVersion": 1,
+    "width": 824
+  },
+  "deviceDimensions": {
+    "height": 1768,
+    "width": 824
+  },
+  "images": [
+    {
+      "filename": "light/home.png",
+      "sha256": "34157a8b73b7a59a42a317bb956ae66f42706780aea7a5406e6b98d47981b8fa"
+    },
+    {
+      "filename": "light/prediction.png",
+      "sha256": "80797776f19af5d164ce3bba4ba67e07e24b21cad5194e60076b4c7cc666bc31"
+    },
+    {
+      "filename": "dark/home.png",
+      "sha256": "f9e9853e71bc25f14e69d4b34af70d202c0373ac1021a273578c5054efad4f5b"
+    },
+    {
+      "filename": "dark/prediction.png",
+      "sha256": "3b3db6ca3b23bd90b8a65a9a8dbb7f5bcfb710b127e1299d51540b5245174e03"
+    }
+  ],
+  "locale": "pt-BR",
+  "renderedFrameVerified": true,
+  "schemaVersion": 1,
+  "sourceSha": "2c2826a9a5b7d90752beedda5edc66f723585728",
+  "status": "passed"
+}

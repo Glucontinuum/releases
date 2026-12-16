@@ -32,8 +32,6 @@ const stableDownloadUrl = stable.assets[0].browser_download_url
 async function mockReleases(page: Page, releases: GitHubRelease[]) {
   await page.route(releasesApiUrl, (route) =>
     route.fulfill({ json: releases }))
-  await page.route('https://raw.githubusercontent.com/Glucontinuum/releases/screenshots/**', (route) =>
-    route.fulfill({ status: 404 }))
 }
 
 test('the main download selects a normal native APK and keeps the Nightly in history', async ({ page }) => {

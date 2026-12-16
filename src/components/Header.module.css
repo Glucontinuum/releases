@@ -140,10 +140,3 @@ a.primary:hover {
     margin-block: var(--space-6) var(--space-8);
   }
 }
-
-.pending {
-  display: grid;
-  align-items: center;
-  min-height: 38rem;
-  color: var(--text-secondary);
-}

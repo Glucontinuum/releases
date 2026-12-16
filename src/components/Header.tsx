@@ -1,10 +1,9 @@
 import { useTranslation } from 'react-i18next'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import styles from './Header.module.css'
 import { ChevronDown, Download, Moon, Sun } from 'lucide-react'
 import { formatApkSize, selectDownloadAsset, type GitHubRelease } from '../services/github'
-import { loadNativePreview, type NativePreview } from '../services/native-preview'
-import NativePreviewCarousel from './NativePreviewCarousel'
+import GlucoseDemo from './GlucoseDemo'
 
 interface HeaderProps {
   loading: boolean
@@ -15,15 +14,7 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = ({ loading, latestRelease, theme, onToggleTheme }) => {
   const { t, i18n } = useTranslation()
-  const [preview, setPreview] = useState<NativePreview | null>()
-
-  useEffect(() => {
-    const controller = new AbortController()
-    loadNativePreview(controller.signal).then((value) => {
-      if (!controller.signal.aborted) setPreview(value)
-    })
-    return () => controller.abort()
-  }, [])
+  const [showDemo, setShowDemo] = useState(true)
 
   const toggleLang = () => {
     i18n.changeLanguage(i18n.resolvedLanguage === 'pt-BR' ? 'en-US' : 'pt-BR')
@@ -65,7 +56,7 @@ const Header: React.FC<HeaderProps> = ({ loading, latestRelease, theme, onToggle
         </div>
       </nav>
 
-      <div className={`${styles.heroContent} ${preview !== null ? styles.withPreview : ''}`}>
+      <div className={`${styles.heroContent} ${showDemo ? styles.withPreview : ''}`}>
         <div className={styles.heroCopy}>
           <h1 className={styles.title}>{t('hero.title')} <span>{t('hero.emphasis')}</span></h1>
           <p className={styles.subtitle}>{t('hero.subtitle')}</p>
@@ -93,10 +84,7 @@ const Header: React.FC<HeaderProps> = ({ loading, latestRelease, theme, onToggle
             </a>
           </div>
         </div>
-        {preview === undefined && <p className={styles.pending}>{t('hero.loadingPreview')}</p>}
-        {preview && (
-          <NativePreviewCarousel preview={preview} theme={theme} onUnavailable={() => setPreview(null)} />
-        )}
+        {showDemo && <GlucoseDemo theme={theme} onUnavailable={() => setShowDemo(false)} />}
       </div>
     </header>
   )

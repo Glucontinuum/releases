@@ -18,7 +18,7 @@ Apresentar o acompanhamento de glicose, tendências, alertas e registros no ecos
 
 - O site público fica em https://glucontinuum.github.io/releases/. Os dados das versões vêm do repositório público Glucontinuum/releases.
 - O download principal e o atalho `?download=latest` usam a versão de produção mais recente do Glucon elegível segundo `src/services/github.ts`. Pré-lançamentos e pacotes fora do padrão de produção não atendem a esse critério. O seletor não verifica assinaturas.
-- O histórico permite consultar outras versões e suas notas no GitHub. As capturas do Android nativo são publicadas em um fluxo separado e podem mostrar uma versão diferente da disponível para download.
+- O histórico permite consultar outras versões e suas notas no GitHub. As capturas do Android nativo acompanham a publicação do site e podem mostrar uma versão diferente da disponível para download.
 - Glucon Watch é o miniapp para Zepp OS que recebe as leituras do Android. O modelo documentado é o Amazfit Bip 6. Glucon Simple e Glucontinuum B são mostradores separados. O site oferece prévias dos mostradores e ainda não distribui pacotes para o relógio.
 
 ## Brand Commitments
@@ -28,9 +28,9 @@ Preservar a marca Glucontinuum e os recursos do Design System compartilhado, con
 ## Evidence on Hand
 
 - `public/favicon.svg` contém a marca oficial.
-- A branch `screenshots` fornece capturas validadas do Native com dados fictícios em ambos os temas. O contrato está em `docs/native-preview.md`.
+- O diretório `src/assets/demo/` contém capturas validadas do Native com dados fictícios em ambos os temas. O contrato está em `docs/native-preview.md`.
 - `public/watch-faces/catalog.json` relaciona as prévias e os modelos de relógio.
 
 ## Accessibility & Inclusion
 
-Manter navegação por teclado, controle de pausa e respeito à preferência de movimento reduzido na apresentação das telas.
+A demonstração responde a toque, clique e teclado. A tela só muda por ação do visitante e a descrição acompanha cada tela.

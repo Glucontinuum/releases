@@ -9,12 +9,11 @@ Ecossistema multiplataforma para acompanhar dados de glicose, tendências e trat
 ## Prévia do Android nativo
 
 <p>
-  <a href="https://glucontinuum.github.io/releases/"><img src="https://raw.githubusercontent.com/Glucontinuum/releases/screenshots/latest/home-light.png" alt="Home do Glucontinuum nativo no modo claro" width="160"></a>
-  <a href="https://glucontinuum.github.io/releases/"><img src="https://raw.githubusercontent.com/Glucontinuum/releases/screenshots/latest/home-dark.png" alt="Home do Glucontinuum nativo no modo escuro" width="160"></a>
+  <a href="https://glucontinuum.github.io/releases/"><img src="src/assets/demo/home-light.png" alt="Home do Glucontinuum nativo no modo claro" width="160"></a>
+  <a href="https://glucontinuum.github.io/releases/"><img src="src/assets/demo/home-dark.png" alt="Home do Glucontinuum nativo no modo escuro" width="160"></a>
 </p>
 
-Capturas validadas com dados fictícios. A prévia do site alterna entre as telas do
-catálogo publicado, com setas, atalhos, seletor de telas e pausa, acompanhando o tema claro/escuro.
+Na [demonstração do site](https://glucontinuum.github.io/releases/#demo), toque em “Estimativa +30 min” para abrir a previsão de glicose. As telas usam dados fictícios e acompanham o tema claro ou escuro.
 
 O botão e o link direto de download usam o APK de produção da versão estável mais recente do Glucon com o padrão `glucon-vX.Y.Z`. Sem uma versão elegível, o site direciona para o histórico. A lista mostra as três publicações mais recentes, com notas e APKs expansíveis. Pré-lançamentos podem aparecer no histórico.
 
@@ -33,7 +32,7 @@ O [Design System](https://github.com/Glucontinuum/glucontinuum-design-system) co
 
 ## Esteira de qualidade e publicação
 
-O badge **Quality** no topo mostra o resultado mais recente do workflow deste repositório. A esteira instala as dependências e o Chromium e executa `npm run check` — validação do Design System, testes da prévia e do carrossel em navegador, lint e build — em alterações de código e pull requests. Em pushes na `main`, publica o mesmo `dist/` aprovado no GitHub Pages. Também permite execução manual na `main` para republicar. Pull requests, tags e outras branches executam somente a validação.
+O badge **Quality** no topo mostra o resultado mais recente do workflow deste repositório. A esteira instala as dependências e o Chromium e executa `npm run check` — validação do Design System, validação das capturas e testes da demonstração no navegador, lint e build — em alterações de código e pull requests. Em pushes na `main`, publica o mesmo `dist/` aprovado no GitHub Pages. Também permite execução manual na `main` para republicar. Pull requests, tags e outras branches executam somente a validação.
 
 O setup do repositório deve usar **Settings → Pages → Build and deployment → Source: GitHub Actions**. A configuração e os critérios para confirmar uma publicação ficam em [`docs/site-deployment.md`](docs/site-deployment.md).
 
@@ -57,4 +56,4 @@ npm run check
 
 O site é feito com React, TypeScript e Vite e publicado no GitHub Pages.
 
-A prévia usa imagens e um manifest público na branch `screenshots`; não cria releases de imagens e não exige novo deploy do site a cada captura. Consulte [`docs/native-preview.md`](docs/native-preview.md).
+O site inclui as capturas validadas na própria publicação para manter o destaque alinhado com a estimativa. Consulte [`docs/native-preview.md`](docs/native-preview.md).
