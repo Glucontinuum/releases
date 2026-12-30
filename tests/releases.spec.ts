@@ -29,6 +29,19 @@ const legacy = release('v1.4.0', '2026-12-10T09:00:00Z', false, 'Glucontinuum.ap
 const missingProductionApk = release('glucon-v0.1.236', '2026-12-10T12:00:00Z', false, 'glucon-v0.1.236.apk')
 const stableDownloadUrl = stable.assets[0].browser_download_url
 
+// The tag and APK both look stable. Only the GitHub prerelease flag distinguishes this build.
+const productionPreview = release('glucon-v0.2.005', '2026-12-12T12:00:00Z', true, 'glucon-v0.2.005-production.apk')
+
+test('a newer production APK marked as pre-release stays in history, not the main download', async ({ page }) => {
+  const published = release('glucon-v0.2.003', '2026-12-11T12:00:00Z', false, 'glucon-v0.2.003-production.apk')
+  await mockReleases(page, [productionPreview, published])
+  await page.goto('./')
+  await expect(page.getByRole('link', { name: /Baixar APK/ })).toHaveAttribute('href', published.assets[0].browser_download_url)
+  const preview = page.locator('#releases').getByRole('article').filter({ hasText: '0.2.005' })
+  await expect(preview.getByText('Pré-lançamento', { exact: true })).toBeVisible()
+  await expect(preview.locator('a[href$=".apk"]')).toHaveAttribute('href', productionPreview.assets[0].browser_download_url)
+})
+
 async function mockReleases(page: Page, releases: GitHubRelease[]) {
   await page.route(releasesApiUrl, (route) =>
     route.fulfill({ json: releases }))
@@ -55,7 +68,7 @@ test('the main download selects a normal native APK and keeps the Nightly in his
 })
 
 test('the direct latest download uses the same normal native APK', async ({ page }) => {
-  await mockReleases(page, [nightly, stable])
+  await mockReleases(page, [productionPreview, nightly, stable])
   await page.route(`${releasesUrl}/download/**`, (route) => route.fulfill({ body: '' }))
   await Promise.all([
     page.waitForURL(stableDownloadUrl),
@@ -64,7 +77,7 @@ test('the direct latest download uses the same normal native APK', async ({ page
 })
 
 test('the direct download points to history when no normal native APK is available', async ({ page }) => {
-  await mockReleases(page, [nightly, legacy, missingProductionApk])
+  await mockReleases(page, [productionPreview, nightly, legacy, missingProductionApk])
   await page.route(`${releasesUrl}/download/**`, (route) => route.fulfill({ body: '' }))
   await Promise.all([
     page.waitForURL(/\?download=latest#releases$/),
